@@ -1,0 +1,45 @@
+# Arquivos compilados
+*.o
+*.exe
+*.out
+*.dll
+*.so
+*.dylib
+
+# Diretórios de build
+obj/
+bin/
+build/
+dist/
+
+# Arquivos temporários
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# Arquivos de debug
+*.dSYM/
+*.pdb
+
+# Arquivos de IDE
+.vscode/
+.vs/
+*.vcxproj*
+*.sln
+*.suo
+*.user
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de teste temporários
+teste*.txt
+debug_input.exe
+debug_input.cpp
+
+# Logs
+*.log
