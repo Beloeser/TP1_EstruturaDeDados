@@ -1,7 +1,8 @@
 #ifndef CENA_H
 #define CENA_H
 
-#include "Objeto.h"
+#include "Objeto.hpp"
+#include "Vector.hpp"
 
 struct SegmentoVisivel {
     int id;
@@ -11,17 +12,13 @@ struct SegmentoVisivel {
 
 class Cena {
 private:
-    Objeto* objetos;
-    int capacidade;
-    int tamanho;
+    Vector<Objeto> objetos;
     
-    void redimensionar();
     void ordenarPorY();
-    bool objetoVisivel(const Objeto& obj, SegmentoVisivel* segmentos, int& numSegmentos);
+    bool objetoVisivel(const Objeto& obj, Vector<SegmentoVisivel>& segmentos);
 
 public:
     Cena();
-    ~Cena();
     
     void inserirObjeto(const Objeto& obj);
     void moverObjeto(int id, double x, double y);

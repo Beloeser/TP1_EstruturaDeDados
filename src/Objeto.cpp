@@ -1,4 +1,4 @@
-#include "../include/Objeto.h"
+#include "../include/Objeto.hpp"
 
 Objeto::Objeto() : id(0), x(0), y(0), largura(0) {}
 

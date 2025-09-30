@@ -1,4 +1,4 @@
-#include "../include/Cena.h"
+#include "../include/Cena.hpp"
 #include <iostream>
 #include <string>
 
