@@ -1,5 +1,5 @@
-#ifndef CENA_H
-#define CENA_H
+#ifndef CENA_HPP
+#define CENA_HPP
 
 #include "Objeto.hpp"
 #include "Vector.hpp"

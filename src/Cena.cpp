@@ -1,10 +1,8 @@
 #include "../include/Cena.hpp"
 #include <iostream>
-#include <iomanip>
+#include <algorithm>
 
-Cena::Cena() {
-    // std::vector se inicializa automaticamente
-}
+Cena::Cena() {}
 
 void Cena::inserirObjeto(const Objeto& obj) {
     objetos.push_back(obj);
@@ -28,7 +26,6 @@ void Cena::moverObjeto(int id, double x, double y) {
 }
 
 void Cena::ordenarPorY() {
-    // Ordena por Y (profundidade) - objetos com Y maior ficam na frente
     for (int i = 0; i < objetos.size() - 1; i++) {
         for (int j = 0; j < objetos.size() - i - 1; j++) {
             if (objetos[j].getY() < objetos[j + 1].getY()) {
@@ -41,33 +38,66 @@ void Cena::ordenarPorY() {
 }
 
 bool Cena::objetoVisivel(const Objeto& obj, Vector<SegmentoVisivel>& segmentos) {
-    SegmentoVisivel seg;
-    seg.id = obj.getId();
-    seg.inicio = obj.getInicio();
-    seg.fim = obj.getFim();
-    segmentos.push_back(seg);
-    return true;
-}
-
-void Cena::gerarSaida(int tempo) {
-    std::cout << std::fixed << std::setprecision(2);
+    double inicio = obj.getInicio();
+    double fim = obj.getFim();
     
-    // Ordena objetos por ID para saída consistente
-    for (int i = 0; i < objetos.size() - 1; i++) {
-        for (int j = 0; j < objetos.size() - i - 1; j++) {
-            if (objetos[j].getId() > objetos[j + 1].getId()) {
-                Objeto temp = objetos[j];
-                objetos[j] = objetos[j + 1];
-                objetos[j + 1] = temp;
+    Vector<SegmentoVisivel> novosSegmentos;
+    
+    for (int i = 0; i < segmentos.size(); i++) {
+        if (fim <= segmentos[i].inicio || inicio >= segmentos[i].fim) {
+            novosSegmentos.push_back(segmentos[i]);
+        } else {
+            if (segmentos[i].inicio < inicio) {
+                SegmentoVisivel seg;
+                seg.id = segmentos[i].id;
+                seg.inicio = segmentos[i].inicio;
+                seg.fim = inicio;
+                novosSegmentos.push_back(seg);
+            }
+            if (segmentos[i].fim > fim) {
+                SegmentoVisivel seg;
+                seg.id = segmentos[i].id;
+                seg.inicio = fim;
+                seg.fim = segmentos[i].fim;
+                novosSegmentos.push_back(seg);
             }
         }
     }
     
-    // Algoritmo genérico: mostra todos os objetos com suas posições calculadas
+    SegmentoVisivel novoSeg;
+    novoSeg.id = obj.getId();
+    novoSeg.inicio = inicio;
+    novoSeg.fim = fim;
+    novosSegmentos.push_back(novoSeg);
+    
+    segmentos = novosSegmentos;
+    return true;
+}
+
+void Cena::gerarSaida(int tempo) {
+    ordenarPorY();
+    
+    Vector<SegmentoVisivel> segmentosVisiveis;
+    
     for (int i = 0; i < objetos.size(); i++) {
-        std::cout << "S " << tempo << " " << objetos[i].getId() 
-                  << " " << objetos[i].getInicio() << " " << objetos[i].getFim();
-        if (i < objetos.size() - 1) std::cout << "\n";
+        objetoVisivel(objetos[i], segmentosVisiveis);
     }
-    std::cout << "\n";
+    
+    for (int i = 0; i < segmentosVisiveis.size() - 1; i++) {
+        for (int j = 0; j < segmentosVisiveis.size() - i - 1; j++) {
+            if (segmentosVisiveis[j].id > segmentosVisiveis[j + 1].id) {
+                SegmentoVisivel temp = segmentosVisiveis[j];
+                segmentosVisiveis[j] = segmentosVisiveis[j + 1];
+                segmentosVisiveis[j + 1] = temp;
+            }
+        }
+    }
+    
+    std::cout.precision(2);
+    std::cout << std::fixed;
+    for (int i = 0; i < segmentosVisiveis.size(); i++) {
+        std::cout << "S " << tempo << " " << segmentosVisiveis[i].id
+                  << " " << segmentosVisiveis[i].inicio 
+                  << " " << segmentosVisiveis[i].fim << "\n";
+    }
 }

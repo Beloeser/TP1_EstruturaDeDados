@@ -1,5 +1,5 @@
-#ifndef OBJETO_H
-#define OBJETO_H
+#ifndef OBJETO_HPP
+#define OBJETO_HPP
 
 class Objeto {
 private:
